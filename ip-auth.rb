@@ -5,40 +5,40 @@
 class IpAuth < Formula
   desc "A reverse proxy which authorizes client IP addresses"
   homepage ""
-  version "0.1.1"
+  version "0.1.2"
 
   on_macos do
     if Hardware::CPU.intel?
-      url "https://github.com/sj14/ip-auth/releases/download/v0.1.1/ip-auth_0.1.1_darwin_amd64"
-      sha256 "cb70fbaa82f60cdf88814a9a7a010dbbca01927a27ff75bbcfbd2ec0ae99ec6f"
+      url "https://github.com/sj14/ip-auth/releases/download/v0.1.2/ip-auth_0.1.2_darwin_amd64"
+      sha256 "cba572f0b02ef67698a5f4995b1562f866e9ede55bd36e539e0044473d4ad38b"
 
-      def install
-        bin.install "ip-auth_0.1.1_darwin_amd64" => "ip-auth"
+      define_method(:install) do
+        bin.install "ip-auth_0.1.2_darwin_amd64" => "ip-auth"
       end
     end
     if Hardware::CPU.arm?
-      url "https://github.com/sj14/ip-auth/releases/download/v0.1.1/ip-auth_0.1.1_darwin_arm64"
-      sha256 "d05f1b026c76e7dd8b53ba920aec8e87cd7294c398a3dbea8c698fc29ea6934f"
+      url "https://github.com/sj14/ip-auth/releases/download/v0.1.2/ip-auth_0.1.2_darwin_arm64"
+      sha256 "e7621c6618622a38753b0654c7e82256059b8d246c72fec80f797641a8068c12"
 
-      def install
-        bin.install "ip-auth_0.1.1_darwin_arm64" => "ip-auth"
+      define_method(:install) do
+        bin.install "ip-auth_0.1.2_darwin_arm64" => "ip-auth"
       end
     end
   end
 
   on_linux do
-    if Hardware::CPU.intel? and Hardware::CPU.is_64_bit?
-      url "https://github.com/sj14/ip-auth/releases/download/v0.1.1/ip-auth_0.1.1_linux_amd64"
-      sha256 "9da7f91f3a1936771b4dca59d2efdaed1565dcb23e46c8dd32c36ca702badc47"
-      def install
-        bin.install "ip-auth_0.1.1_linux_amd64" => "ip-auth"
+    if Hardware::CPU.intel? && Hardware::CPU.is_64_bit?
+      url "https://github.com/sj14/ip-auth/releases/download/v0.1.2/ip-auth_0.1.2_linux_amd64"
+      sha256 "ec2af656321ccc50916dd519c1cd399056d20b07742fe683abde2ee5a743fff1"
+      define_method(:install) do
+        bin.install "ip-auth_0.1.2_linux_amd64" => "ip-auth"
       end
     end
-    if Hardware::CPU.arm? and Hardware::CPU.is_64_bit?
-      url "https://github.com/sj14/ip-auth/releases/download/v0.1.1/ip-auth_0.1.1_linux_arm64"
-      sha256 "82917d637d52fc94f7b77f3247dcb39f27f10a65d28bd0cf7c4a2263b21b7005"
-      def install
-        bin.install "ip-auth_0.1.1_linux_arm64" => "ip-auth"
+    if Hardware::CPU.arm? && Hardware::CPU.is_64_bit?
+      url "https://github.com/sj14/ip-auth/releases/download/v0.1.2/ip-auth_0.1.2_linux_arm64"
+      sha256 "d59412bb8ed6a14d81855730aec496c5b39736d5791a932ac69facecc5539e32"
+      define_method(:install) do
+        bin.install "ip-auth_0.1.2_linux_arm64" => "ip-auth"
       end
     end
   end
