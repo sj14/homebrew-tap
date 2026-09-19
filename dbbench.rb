@@ -5,40 +5,40 @@
 class Dbbench < Formula
   desc "dbbench is a simple database benchmarking tool which supports several databases"
   homepage ""
-  version "0.8.1"
+  version "0.9.1"
 
   on_macos do
     if Hardware::CPU.intel?
-      url "https://github.com/sj14/dbbench/releases/download/v0.8.1/dbbench_0.8.1_darwin_amd64"
-      sha256 "78ddfe2844039000d10412149b3602a66377b514a123903c273fb21c887ab6da"
+      url "https://github.com/sj14/dbbench/releases/download/v0.9.1/dbbench_0.9.1_darwin_amd64"
+      sha256 "841030c10131a90121e36ac82bf7d7f972648e42bc3863c425404dc6097524bd"
 
-      def install
-        bin.install "dbbench_0.8.1_darwin_amd64" => "dbbench"
+      define_method(:install) do
+        bin.install "dbbench_0.9.1_darwin_amd64" => "dbbench"
       end
     end
     if Hardware::CPU.arm?
-      url "https://github.com/sj14/dbbench/releases/download/v0.8.1/dbbench_0.8.1_darwin_arm64"
-      sha256 "b8ad0264a5f0893971be5c3c50750a2ef6228e365fa40128fb04033ffdb12486"
+      url "https://github.com/sj14/dbbench/releases/download/v0.9.1/dbbench_0.9.1_darwin_arm64"
+      sha256 "316b070d3c273326a2a04f2dac56163cdd7948802d3456864739cae915fcc1b0"
 
-      def install
-        bin.install "dbbench_0.8.1_darwin_arm64" => "dbbench"
+      define_method(:install) do
+        bin.install "dbbench_0.9.1_darwin_arm64" => "dbbench"
       end
     end
   end
 
   on_linux do
     if Hardware::CPU.intel? && Hardware::CPU.is_64_bit?
-      url "https://github.com/sj14/dbbench/releases/download/v0.8.1/dbbench_0.8.1_linux_amd64"
-      sha256 "4ca06c65d75cb84a8cff8ca228ab395ca00a57dd8f9e4eee45d979059027eb28"
-      def install
-        bin.install "dbbench_0.8.1_linux_amd64" => "dbbench"
+      url "https://github.com/sj14/dbbench/releases/download/v0.9.1/dbbench_0.9.1_linux_amd64"
+      sha256 "b3803d38e007653e43ec40cd3ce107bede0a5ac9d9ea8bfc5fbdaea57be90992"
+      define_method(:install) do
+        bin.install "dbbench_0.9.1_linux_amd64" => "dbbench"
       end
     end
     if Hardware::CPU.arm? && Hardware::CPU.is_64_bit?
-      url "https://github.com/sj14/dbbench/releases/download/v0.8.1/dbbench_0.8.1_linux_arm64"
-      sha256 "92ec5a7d59d0ff358c671c246c8477fca607e1e6515c7fa0194c53a520fd9845"
-      def install
-        bin.install "dbbench_0.8.1_linux_arm64" => "dbbench"
+      url "https://github.com/sj14/dbbench/releases/download/v0.9.1/dbbench_0.9.1_linux_arm64"
+      sha256 "eb9ce345a64c5b0965a5869d5ac28f2c8ff87e840e1326cdefda31a9ce9d52ee"
+      define_method(:install) do
+        bin.install "dbbench_0.9.1_linux_arm64" => "dbbench"
       end
     end
   end
