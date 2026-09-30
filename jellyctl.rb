@@ -5,46 +5,40 @@
 class Jellyctl < Formula
   desc "A CLI for managing your Jellyfin server"
   homepage ""
-  version "0.4.0"
+  version "0.5.0"
 
   on_macos do
-    on_intel do
-      url "https://github.com/sj14/jellyctl/releases/download/v0.4.0/jellyctl_0.4.0_darwin_amd64"
-      sha256 "e24c2cbac791402193cefa758fa6b4ca2b02e4fce0b50605b1d03b0177cade3c"
+    if Hardware::CPU.intel?
+      url "https://github.com/sj14/jellyctl/releases/download/v0.5.0/jellyctl_0.5.0_darwin_amd64"
+      sha256 "c77522394ea0b0d5512ac9904b2774d978282c741592cbd15ca267547bd6a4bb"
 
-      def install
-        bin.install "jellyctl_0.4.0_darwin_amd64" => "jellyctl"
+      define_method(:install) do
+        bin.install "jellyctl_0.5.0_darwin_amd64" => "jellyctl"
       end
     end
-    on_arm do
-      url "https://github.com/sj14/jellyctl/releases/download/v0.4.0/jellyctl_0.4.0_darwin_arm64"
-      sha256 "c543cf1e880c5bc60999555b72f0585b962f4943fefb49ff337bcccd58c96f2a"
+    if Hardware::CPU.arm?
+      url "https://github.com/sj14/jellyctl/releases/download/v0.5.0/jellyctl_0.5.0_darwin_arm64"
+      sha256 "017d3e801d9b69b6bcc4a37108fb7c472cbb65b814647bfdf20ca60454e420e5"
 
-      def install
-        bin.install "jellyctl_0.4.0_darwin_arm64" => "jellyctl"
+      define_method(:install) do
+        bin.install "jellyctl_0.5.0_darwin_arm64" => "jellyctl"
       end
     end
   end
 
   on_linux do
-    on_intel do
-      if Hardware::CPU.is_64_bit?
-        url "https://github.com/sj14/jellyctl/releases/download/v0.4.0/jellyctl_0.4.0_linux_amd64"
-        sha256 "6225b12bb0c41c6f41f8d7d9a02ddba582f67b801db7ffa6ae0e8dbbfc6f8a06"
-
-        def install
-          bin.install "jellyctl_0.4.0_linux_amd64" => "jellyctl"
-        end
+    if Hardware::CPU.intel? && Hardware::CPU.is_64_bit?
+      url "https://github.com/sj14/jellyctl/releases/download/v0.5.0/jellyctl_0.5.0_linux_amd64"
+      sha256 "694d39767cac82b7fe868f9403dd9bcd3bdb085f7cc55aeb80fc462eb14a0a11"
+      define_method(:install) do
+        bin.install "jellyctl_0.5.0_linux_amd64" => "jellyctl"
       end
     end
-    on_arm do
-      if Hardware::CPU.is_64_bit?
-        url "https://github.com/sj14/jellyctl/releases/download/v0.4.0/jellyctl_0.4.0_linux_arm64"
-        sha256 "b583b9a4747369dda72ca2b27b3b8f4af6fcc804dbf4c18f9da8a23ed4e839ae"
-
-        def install
-          bin.install "jellyctl_0.4.0_linux_arm64" => "jellyctl"
-        end
+    if Hardware::CPU.arm? && Hardware::CPU.is_64_bit?
+      url "https://github.com/sj14/jellyctl/releases/download/v0.5.0/jellyctl_0.5.0_linux_arm64"
+      sha256 "a2390f30aa0caa9f6bf2eaf5dee6391090690e0e3497628f69730630781af0eb"
+      define_method(:install) do
+        bin.install "jellyctl_0.5.0_linux_arm64" => "jellyctl"
       end
     end
   end
