@@ -5,40 +5,40 @@
 class Astral < Formula
   desc "Calculations for the position of the sun and moon."
   homepage ""
-  version "0.2.3"
+  version "0.3.0"
 
   on_macos do
     if Hardware::CPU.intel?
-      url "https://github.com/sj14/astral/releases/download/v0.2.3/astral_0.2.3_darwin_amd64"
-      sha256 "934359862dc4454cdf955edd25301a3f62451e3366fd3e48f423fafa8f3526b7"
+      url "https://github.com/sj14/astral/releases/download/v0.3.0/astral_0.3.0_darwin_amd64"
+      sha256 "4679fe385d888fefedc341adfa53cdc449604f9e9b2a5b5f3822a84b98a98dd3"
 
       define_method(:install) do
-        bin.install "astral_0.2.3_darwin_amd64" => "astral"
+        bin.install "astral_0.3.0_darwin_amd64" => "astral"
       end
     end
     if Hardware::CPU.arm?
-      url "https://github.com/sj14/astral/releases/download/v0.2.3/astral_0.2.3_darwin_arm64"
-      sha256 "1d7b9c3fffc35220a985cf99f9cfe1b920d1cc7d6a0b48cfe38e55e3956977cb"
+      url "https://github.com/sj14/astral/releases/download/v0.3.0/astral_0.3.0_darwin_arm64"
+      sha256 "23cb427961356a871f99df7e1417fe2fd519d252a279ad7ee118517be9f4187f"
 
       define_method(:install) do
-        bin.install "astral_0.2.3_darwin_arm64" => "astral"
+        bin.install "astral_0.3.0_darwin_arm64" => "astral"
       end
     end
   end
 
   on_linux do
     if Hardware::CPU.intel? && Hardware::CPU.is_64_bit?
-      url "https://github.com/sj14/astral/releases/download/v0.2.3/astral_0.2.3_linux_amd64"
-      sha256 "48095383f7c9a51788441e89d9156f5c6cdd393430c1d2fe61fd96e5a61fc0c0"
+      url "https://github.com/sj14/astral/releases/download/v0.3.0/astral_0.3.0_linux_amd64"
+      sha256 "af03cffef097da3d1863681e0eb8eb3c07459f017f6646255cfd0005e185af2b"
       define_method(:install) do
-        bin.install "astral_0.2.3_linux_amd64" => "astral"
+        bin.install "astral_0.3.0_linux_amd64" => "astral"
       end
     end
     if Hardware::CPU.arm? && Hardware::CPU.is_64_bit?
-      url "https://github.com/sj14/astral/releases/download/v0.2.3/astral_0.2.3_linux_arm64"
-      sha256 "6bf773efdeacdabf8edd2775693a5947030c39dd97b03de8ace9658c17fbd622"
+      url "https://github.com/sj14/astral/releases/download/v0.3.0/astral_0.3.0_linux_arm64"
+      sha256 "75926f968214dedb83ab0de888ed1f2de63f69973bbc6212bc05b6238416ddd6"
       define_method(:install) do
-        bin.install "astral_0.2.3_linux_arm64" => "astral"
+        bin.install "astral_0.3.0_linux_arm64" => "astral"
       end
     end
   end
