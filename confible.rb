@@ -5,42 +5,40 @@
 class Confible < Formula
   desc "Confible is a simple configuration tool for your local machine."
   homepage ""
-  version "0.7.0"
+  version "0.7.1"
 
   on_macos do
     if Hardware::CPU.intel?
-      url "https://github.com/sj14/confible/releases/download/v0.7.0/confible_0.7.0_darwin_amd64"
-      sha256 "ce90e9dfdd9f4537350ef6d0c1f15661a675d0bedb1ea5ef34b04840aad4b06c"
+      url "https://github.com/sj14/confible/releases/download/v0.7.1/confible_0.7.1_darwin_amd64"
+      sha256 "9c70e272ea353f171a73bf9e9d0942b8c0fd3e5cb5ebcf2d65c4922f38124e06"
 
-      def install
-        bin.install "confible_0.7.0_darwin_amd64" => "confible"
+      define_method(:install) do
+        bin.install "confible_0.7.1_darwin_amd64" => "confible"
       end
     end
     if Hardware::CPU.arm?
-      url "https://github.com/sj14/confible/releases/download/v0.7.0/confible_0.7.0_darwin_arm64"
-      sha256 "99e1052a31a6468834bc79b577ecbf9b1b608db155dc6cb1c0f98a4ad40400d1"
+      url "https://github.com/sj14/confible/releases/download/v0.7.1/confible_0.7.1_darwin_arm64"
+      sha256 "818c285de55cb55b354f4d86ad847afdee1e9632c7ce0c731d814c2c2e3a4a6b"
 
-      def install
-        bin.install "confible_0.7.0_darwin_arm64" => "confible"
+      define_method(:install) do
+        bin.install "confible_0.7.1_darwin_arm64" => "confible"
       end
     end
   end
 
   on_linux do
-    if Hardware::CPU.intel?
-      url "https://github.com/sj14/confible/releases/download/v0.7.0/confible_0.7.0_linux_amd64"
-      sha256 "465126e340a1aba3f7391a3c3e017173e53cbbb5c100dc5bc217b70319bf2b53"
-
-      def install
-        bin.install "confible_0.7.0_linux_amd64" => "confible"
+    if Hardware::CPU.intel? && Hardware::CPU.is_64_bit?
+      url "https://github.com/sj14/confible/releases/download/v0.7.1/confible_0.7.1_linux_amd64"
+      sha256 "61582237c566fe52bec821a3f3a0a9e5db40de07bf7f17e8185a43e548c7395d"
+      define_method(:install) do
+        bin.install "confible_0.7.1_linux_amd64" => "confible"
       end
     end
     if Hardware::CPU.arm? && Hardware::CPU.is_64_bit?
-      url "https://github.com/sj14/confible/releases/download/v0.7.0/confible_0.7.0_linux_arm64"
-      sha256 "899749eb09a38d49c97e95d8ea9cd172695c9ccc9396034aa7e039bfefda6f90"
-
-      def install
-        bin.install "confible_0.7.0_linux_arm64" => "confible"
+      url "https://github.com/sj14/confible/releases/download/v0.7.1/confible_0.7.1_linux_arm64"
+      sha256 "a4235169ded2b958a820d512a7bd590ee47f525deda6b8dfb7948c15167702a4"
+      define_method(:install) do
+        bin.install "confible_0.7.1_linux_arm64" => "confible"
       end
     end
   end
