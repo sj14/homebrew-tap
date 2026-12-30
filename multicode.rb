@@ -5,40 +5,40 @@
 class Multicode < Formula
   desc "Decode bits, hex, base64 and protobuf recursively with a single command"
   homepage ""
-  version "0.2.3"
+  version "0.3.0"
 
   on_macos do
     if Hardware::CPU.intel?
-      url "https://github.com/sj14/multicode/releases/download/v0.2.3/decode_0.2.3_darwin_amd64"
-      sha256 "3a9792b035a4c905ffb48b7e21ec2d11813638aa360340f3c1e6d83d2fbadcda"
+      url "https://github.com/sj14/multicode/releases/download/v0.3.0/decode_0.3.0_darwin_amd64"
+      sha256 "20b7041e2dfc9c385fb180ec9d68cc7edd5fb22c940cb55d771bcfaadb7e8d8b"
 
       define_method(:install) do
-        bin.install "decode_0.2.3_darwin_amd64" => "decode"
+        bin.install "decode_0.3.0_darwin_amd64" => "decode"
       end
     end
     if Hardware::CPU.arm?
-      url "https://github.com/sj14/multicode/releases/download/v0.2.3/decode_0.2.3_darwin_arm64"
-      sha256 "ea15524a83914b32315e1f6ea04df3f438e9c4be3ebda543c2f38829319627ac"
+      url "https://github.com/sj14/multicode/releases/download/v0.3.0/decode_0.3.0_darwin_arm64"
+      sha256 "fa92bebb99b72e35b7546b21a7e9981527c66712bc9694d2d64b4a91f1debcee"
 
       define_method(:install) do
-        bin.install "decode_0.2.3_darwin_arm64" => "decode"
+        bin.install "decode_0.3.0_darwin_arm64" => "decode"
       end
     end
   end
 
   on_linux do
     if Hardware::CPU.intel? && Hardware::CPU.is_64_bit?
-      url "https://github.com/sj14/multicode/releases/download/v0.2.3/decode_0.2.3_linux_amd64"
-      sha256 "ac29359afb559426204cbdcd604a9022ba6abbbfdec323a530fbc08ef47703f5"
+      url "https://github.com/sj14/multicode/releases/download/v0.3.0/decode_0.3.0_linux_amd64"
+      sha256 "800529e68d0f8035079bf95b8610002f9dfde39f97f63cad710c770720a99a27"
       define_method(:install) do
-        bin.install "decode_0.2.3_linux_amd64" => "decode"
+        bin.install "decode_0.3.0_linux_amd64" => "decode"
       end
     end
     if Hardware::CPU.arm? && Hardware::CPU.is_64_bit?
-      url "https://github.com/sj14/multicode/releases/download/v0.2.3/decode_0.2.3_linux_arm64"
-      sha256 "ddb876b0925c0aec691e6bae08c4b699b180c4f9879c6e1dc2edd8cc75a97993"
+      url "https://github.com/sj14/multicode/releases/download/v0.3.0/decode_0.3.0_linux_arm64"
+      sha256 "0ca1cd64e13eadf787bc9c534cd0856f2d11ad37a85bf5952b208e0e5d02cb0a"
       define_method(:install) do
-        bin.install "decode_0.2.3_linux_arm64" => "decode"
+        bin.install "decode_0.3.0_linux_arm64" => "decode"
       end
     end
   end
